@@ -266,16 +266,6 @@ function SectionBlock({
                     <span>В выборку</span>
                   </button>
                 ) : null}
-                {!selectionActive ? renderFolderOffline?.(folder.name) : null}
-                <button
-                  type="button"
-                  className="nav-item__share nav-item__share--stacked"
-                  onClick={() => onShareFolder(folder.name)}
-                  aria-label={`Поделиться «${folder.label || folder.name}»`}
-                  title={`Поделиться «${folder.label || folder.name}»`}
-                >
-                  <Icon name="share" size={15} aria-hidden />
-                </button>
               </div>
             );
           })}
