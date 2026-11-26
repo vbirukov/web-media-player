@@ -511,9 +511,14 @@ export function PlayerApp({
   );
 
   const handleClearFeedFilter = useCallback(() => {
+    setUser((prev) =>
+      prev.feedListenFilter === "all"
+        ? prev
+        : { ...prev, feedListenFilter: "all" },
+    );
     navigateFeed({ level: "catalog" });
     ymGoal("feed_filter_clear");
-  }, [navigateFeed]);
+  }, [navigateFeed, setUser]);
 
   const handleScrolledToFolder = useCallback(() => {
     setScrollToFolder(null);
@@ -706,9 +711,6 @@ export function PlayerApp({
             else setFeedScope({ level: "catalog" });
             setSelectedPlaylist(null);
             setFocusedSection(null);
-            if (id === "resume") {
-              setUser((prev) => ({ ...prev, feedListenFilter: "in-progress" }));
-            }
             closeNav();
           }}
           onNavigateCatalog={() => navigateFeed({ level: "catalog" })}

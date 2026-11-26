@@ -30,13 +30,10 @@ const loadUserState = (): UserState => {
     return {
       ...merged,
       feedLayout: merged.feedLayout === "rows" ? "rows" : "tiles",
-      feedListenFilter:
-        merged.feedListenFilter === "unstarted" ||
-        merged.feedListenFilter === "in-progress" ||
-        merged.feedListenFilter === "completed" ||
-        merged.feedListenFilter === "all"
-          ? merged.feedListenFilter
-          : "all",
+      // Фильтр прослушивания — состояние текущей сессии, не настройка.
+      // Не восстанавливаем его из localStorage: иначе «Продолжить» оставляло
+      // «В процессе» навсегда, и все папки каталога выглядели пустыми.
+      feedListenFilter: "all",
     };
   } catch {
     return defaultUserState();
