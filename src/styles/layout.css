@@ -688,3 +688,11 @@ html.video-player-mode-center.has-video-player .app-shell {
 .cards--nested {
   margin-top: 4px;
 }
+
+/* PlayerTimeline (.timeline) — keep track width stable so %-painted progress can't jitter */
+.timeline { width: 100%; display: flex; align-items: center; gap: 10px; }
+.timeline > span { flex-shrink: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.timeline-track { position: relative; flex: 1 1 auto; min-width: 0; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
+.timeline-buffer { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.2); }
+.timeline-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; }
+.timeline-thumb { position: absolute; top: 50%; left: 0; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); }
