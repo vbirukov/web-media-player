@@ -98,7 +98,20 @@ export function PlayerTimeline({
         lastLabelSecRef.current = Math.floor(t);
       }
     };
-    const onSeeked = onPause;
+    // `seeked` ≠ `pause`: repaint real position once, don't kill the rAF loop.
+    const onSeeked = () => {
+      if (durationRef.current > 0 && !seekingRef.current) {
+        const t = audio.currentTime || 0;
+        paintRatio(t / durationRef.current);
+        setDisplayTime(t);
+        lastLabelSecRef.current = Math.floor(t);
+      }
+      paintBufferRatio();
+      if (!audio.paused && !audio.ended) {
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(loop);
+      }
+    };
 
     const onProgress = () => {
       paintBufferRatio();
@@ -163,12 +176,8 @@ export function PlayerTimeline({
     }
     const ratio = ratioFromClientX(e.clientX);
     applySeek(ratio, true);
-    const audio = audioRef.current;
-    if (audio && durationRef.current > 0) {
-      const t = audio.currentTime || 0;
-      paintRatio(t / durationRef.current);
-      setDisplayTime(t);
-    }
+    // `applySeek` already painted target; `onSeeked` will repaint actual `audio.currentTime`.
+    // Don't overwrite with a synchronous read — `seeked` hasn't fired, `currentTime` is still old.
   };
 
   return (
