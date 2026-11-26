@@ -13,7 +13,6 @@ import {
 import { isHierarchicalNavigation } from "../lib/feedNavigation";
 import {
   mediaKindIcon,
-  mediaKindLabel,
   type MediaKindFilter as MediaKindFilterValue,
 } from "../lib/mediaKind";
 import type { Catalog, MediaKind } from "../types/catalog";
@@ -206,7 +205,6 @@ function SectionBlock({
               name={mediaKindIcon[kind]}
               size={12}
               aria-hidden
-              title={`${kinds[kind]} ${mediaKindLabel[kind]}`}
             />
           ))}
         </span>
@@ -345,12 +343,8 @@ export function Sidebar({
     expandedSections.has(id) || sections.length <= 2;
 
   const toggleSection = (id: string) => {
-    setExpandedSections((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+    // Аккордеон: открыт максимум один раздел.
+    setExpandedSections((prev) => (prev.has(id) ? new Set() : new Set([id])));
   };
 
   return (
